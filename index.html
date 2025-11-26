@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Find That! — How to Play</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1: #0f172a;
+      --bg2: #0b1220;
+      --accent: #7c3aed;
+      --glass: rgba(255,255,255,0.06);
+      --glass-2: rgba(255,255,255,0.03);
+      --text: #e6eef8;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(124,58,237,0.12), transparent),
+                  radial-gradient(1000px 400px at 90% 90%, rgba(14,165,233,0.06), transparent),
+                  linear-gradient(160deg,var(--bg1),var(--bg2));
+      color:var(--text);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:40px;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    .card{
+      width:100%;
+      max-width:920px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:20px;
+      padding:36px;
+      box-shadow: 0 10px 30px rgba(2,6,23,0.6);
+      position:relative;
+      overflow:hidden;
+      border: 1px solid rgba(255,255,255,0.04);
+    }
+
+    /* floating shapes */
+    .blob{
+      position:absolute;
+      border-radius:50%;
+      filter: blur(40px);
+      opacity:0.65;
+      mix-blend-mode: screen;
+      pointer-events:none;
+    }
+    .blob.one{width:320px;height:320px;left:-80px;top:-80px;background:linear-gradient(45deg,#7c3aed,#60a5fa);}
+    .blob.two{width:420px;height:420px;right:-140px;bottom:-120px;background:linear-gradient(45deg,#06b6d4,#a78bfa);opacity:0.28}
+
+    header{display:flex;align-items:center;gap:18px}
+    .logo{
+      width:72px;height:72px;border-radius:14px;background:linear-gradient(135deg,#0ea5a1,#7c3aed);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;color:white;box-shadow:0 6px 20px rgba(124,58,237,0.18)
+    }
+    h1{margin:0;font-size:26px;line-height:1.05}
+    p.lead{margin:6px 0 0;color:rgba(230,238,248,0.85);font-weight:500}
+
+    .instructions{
+      margin-top:22px;
+      display:flex;gap:22px;align-items:flex-start
+    }
+
+    /* Bobbing box */
+    .bob{
+      background: linear-gradient(180deg,var(--glass), var(--glass-2));
+      border-radius:14px;
+      padding:20px;
+      min-width:320px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.02), 0 8px 30px rgba(2,6,23,0.45);
+      transform-origin:center;
+      animation: bob 3s ease-in-out infinite;
+      border: 1px solid rgba(255,255,255,0.03);
+    }
+
+    @keyframes bob{
+      0%{transform: translateY(0px)}
+      50%{transform: translateY(-12px)}
+      100%{transform: translateY(0px)}
+    }
+
+    ol{margin:0;padding-left:20px}
+    li{margin:12px 0;padding:8px 12px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);backdrop-filter: blur(2px);}
+
+    /* animated up/down for the text lines themselves */
+    .moving-text{display:inline-block;animation: floatText 2.6s ease-in-out infinite}
+    @keyframes floatText{
+      0%{transform: translateY(0)}
+      50%{transform: translateY(-6px)}
+      100%{transform: translateY(0)}
+    }
+
+    .cta{
+      margin-left:auto;display:flex;gap:12px;align-items:center
+    }
+    .btn{background:transparent;padding:10px 14px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);cursor:pointer;font-weight:600}
+    .btn.primary{background:linear-gradient(90deg,#7c3aed,#06b6d4);color:white;border:none;box-shadow:0 8px 30px rgba(7,10,38,0.6)}
+
+    footer{margin-top:18px;color:rgba(230,238,248,0.6);font-size:13px}
+
+    /* responsive */
+    @media (max-width:640px){
+      .instructions{flex-direction:column}
+      header{gap:12px}
+      h1{font-size:20px}
+    }
+  </style>
+</head>
+<body>
+  <div class="card" role="main">
+    <div class="blob one" aria-hidden="true"></div>
+    <div class="blob two" aria-hidden="true"></div>
+
+    <header>
+      <div class="logo">FT!</div>
+      <div>
+        <h1>How to Play The Game "Find That!"</h1>
+        <p class="lead">A simple real-life partner search game — clear rules, lots of fun.</p>
+      </div>
+      <div class="cta">
+        <button class="btn" id="shuffleBtn">Shuffle tips</button>
+        <button class="btn primary" id="startBtn">Start Playing</button>
+      </div>
+    </header>
+
+    <div class="instructions">
+      <div class="bob" aria-live="polite">
+        <ol id="steps">
+          <li><span class="moving-text">1. You Have to get 1 partner</span></li>
+          <li><span class="moving-text">2. Look for any book and search for a word.</span></li>
+          <li><span class="moving-text">3. When you found a word, your partner has to look for a thing that has the name of the word you told.</span></li>
+          <li><span class="moving-text">4. When your partner found the thing, then you have to be the finder. and keep switching.</span></li>
+          <li><span class="moving-text">5. You Can also find images and say a thing what was in the picture.</span></li>
+        </ol>
+      </div>
+
+      <div style="flex:1">
+        <div style="padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);min-height:160px;display:flex;flex-direction:column;gap:12px;justify-content:center;">
+          <strong style="display:block;font-size:14px;margin-bottom:4px">Quick tips</strong>
+          <div style="font-size:14px;color:rgba(230,238,248,0.85);line-height:1.4">
+            <div class="moving-text" style="display:block;">• Use short words for faster rounds.</div>
+            <div class="moving-text" style="display:block;animation-delay:0.2s">• Set a timer for each round to make it competitive.</div>
+            <div class="moving-text" style="display:block;animation-delay:0.4s">• Try indoors for calm play and outdoors for big adventures.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button class="goBtn" onclick="window.location.href='code.html'">
+    Get code in Morsy
+</button>
+
+<style>
+    .goBtn {
+        padding: 14px 28px;
+        border: none;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #7c3aed, #4f46e5);
+        color: white;
+        font-size: 18px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+        box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+    }
+
+    .goBtn:hover {
+        transform: scale(1.06);
+        box-shadow: 0 10px 22px rgba(0,0,0,0.35);
+    }
+
+    .goBtn:active {
+        transform: scale(0.95);
+    }
+</style>
+
+
+    <footer>
+      Have fun — and keep switching roles! (Made By Renel)
+      Rules: Don't just think of a thing that is easy to find. You cannot say the exact same word you said before.
+    </footer>
+  </div>
+
+  <script>
+    // little interactivity for fun
+    const startBtn = document.getElementById('startBtn');
+    const shuffleBtn = document.getElementById('shuffleBtn');
+    const steps = document.getElementById('steps');
+
+    startBtn.addEventListener('click', () => {
+      // playful pulse
+      startBtn.animate([
+        { transform: 'scale(1)' },
+        { transform: 'scale(1.06)' },
+        { transform: 'scale(1)' }
+      ], { duration: 420, easing: 'cubic-bezier(.2,.9,.3,1)' });
+      alert('Ready! Find a partner and a book — then say a word and start hunting.');
+    });
+
+    shuffleBtn.addEventListener('click', () => {
+      // shuffle list order (keeps the same text but demonstrates interactive fun)
+      const items = Array.from(steps.children);
+      for (let i = items.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        steps.insertBefore(items[j], items[i]);
+      }
+      // tiny bob for the box
+      document.querySelector('.bob').animate([
+        { transform: 'translateY(0)' },
+        { transform: 'translateY(-10px)' },
+        { transform: 'translateY(0)' }
+      ], { duration: 520, easing: 'ease-out' });
+    });
+
+    // stagger animation delays for moving-text elements
+    document.querySelectorAll('.moving-text').forEach((el, idx) => {
+      el.style.animationDelay = (idx * 120) + 'ms';
+    });
+  </script>
+</body>
+</html>
